@@ -1,0 +1,30 @@
+# Python & 虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# PyInstaller 构建与本地发布产物（大体积压缩包请通过 GitHub Releases 分发）
+build/
+dist/
+release/
+*.spec
+
+# 用户配置、本地数据库与日志（严禁提交个人 Cookie 或同步索引）
+config.json
+state.db
+state.db-wal
+state.db-shm
+preview_cache/
+*.log
+
+# IDE 与系统临时文件
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

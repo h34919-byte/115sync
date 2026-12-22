@@ -1,0 +1,5 @@
+PySide6>=6.7.0
+p115client>=0.0.9.8
+qrcode>=8.0
+pillow>=10.0.0
+pytest>=8.0.0
