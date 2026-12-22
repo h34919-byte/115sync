@@ -1,4 +1,4 @@
-"""构建 Sync115 Windows 免安装绿色便携包（PyInstaller onedir + ZIP 压缩包）。"""
+"""构建 115sync Windows 免安装绿色便携包（PyInstaller onedir + ZIP 压缩包）。"""
 
 from __future__ import annotations
 
@@ -15,22 +15,22 @@ from PySide6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPixmap
 
 ROOT = Path(__file__).resolve().parent
 ASSETS_DIR = ROOT / "assets"
-ICON_PATH = ASSETS_DIR / "sync115.ico"
+ICON_PATH = ASSETS_DIR / "115sync.ico"
 DIST_DIR = ROOT / "dist"
 BUILD_DIR = ROOT / "build"
 RELEASE_DIR = ROOT / "release"
 
 # 读取版本号
 sys.path.insert(0, str(ROOT))
-from sync115 import __app_name__, __version__  # noqa: E402
+from app115sync import __app_name__, __version__  # noqa: E402
 
 
 USAGE_README = f"""{__app_name__} v{__version__}（Windows 64位 免安装绿色版）
 ============================================================
 
 一、使用方法
-1. 将本压缩包完整解压到电脑任意目录（例如 D:\\Sync115\\，请不要直接在压缩包内双击运行）。
-2. 进入解压后的文件夹，直接双击 Sync115.exe 即可运行，无需安装 Python 或任何运行库。
+1. 将本压缩包完整解压到电脑任意目录（例如 D:\\115sync\\，请不要直接在压缩包内双击运行）。
+2. 进入解压后的文件夹，直接双击 115sync.exe 即可运行，无需安装 Python 或任何运行库。
 3. 首次打开后，点击右上角「支付宝扫码登录」，用手机 115 App 扫码即可登录。
    （默认使用支付宝小程序独立通道，与官方 115生活电脑端及手机 App 互不抢号）
 
@@ -45,12 +45,12 @@ USAGE_README = f"""{__app_name__} v{__version__}（Windows 64位 免安装绿色
 三、数据存储说明（隐私安全）
 - 本便携包不含任何个人账号数据。
 - 每台电脑上的登录凭据（经 Windows DPAPI 加密）、同步任务配置、增量索引与日志均独立保存在：
-  %APPDATA%\\Sync115\\
+  %APPDATA%\\115sync\\
 - 软件绝不会在您的本地备份文件夹内创建任何隐藏文件，也绝不会修改或删除本地或云端文件。
 
 四、常见问题
 - 若 Windows Defender / 杀毒软件首次弹窗提示未知发布者，点击「更多信息 -> 仍要运行」即可。
-- 播放 115 云端大视频（PotPlayer / VLC）期间，请保持 Sync115 在后台或系统托盘运行。
+- 播放 115 云端大视频（PotPlayer / VLC）期间，请保持 115sync 在后台或系统托盘运行。
 """
 
 
@@ -267,7 +267,7 @@ def create_portable_zip(app_dir: Path) -> Path:
     (app_dir / "使用说明.txt").write_text(USAGE_README, encoding="utf-8")
 
     RELEASE_DIR.mkdir(parents=True, exist_ok=True)
-    zip_name = f"{__app_name__}_v{__version__}_win64_免安装版.zip"
+    zip_name = f"{__app_name__}_v{__version__}_win64_portable.zip"
     zip_path = RELEASE_DIR / zip_name
     if zip_path.exists():
         zip_path.unlink()

@@ -1,4 +1,4 @@
-"""Sync115 桌面应用入口（支持单实例防重复运行与 --minimized 静默启动）。"""
+"""115sync 桌面应用入口（支持单实例防重复运行与 --minimized 静默启动）。"""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ import sys
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-from sync115 import __app_name__
-from sync115.ui.main_window import MainWindow
-from sync115.ui.theme import APP_STYLESHEET
+from app115sync import __app_name__
+from app115sync.ui.main_window import MainWindow
+from app115sync.ui.theme import APP_STYLESHEET
 
-SINGLE_INSTANCE_KEY = "Sync115_SingleInstance_IPC_v1"
+SINGLE_INSTANCE_KEY = "115sync_SingleInstance_IPC_v1"
 
 
 def _notify_existing_instance() -> bool:
@@ -37,7 +37,7 @@ def main() -> int:
         # 打包后离线自检：验证冻结环境下的依赖导入与主界面构建无异常
         import p115client  # noqa: F401
         import urllib3_future  # noqa: F401
-        from sync115.stream_proxy import LocalStreamProxy  # noqa: F401
+        from app115sync.stream_proxy import LocalStreamProxy  # noqa: F401
 
         window = MainWindow(start_minimized=True)
         for idx in range(window.stack.count()):
